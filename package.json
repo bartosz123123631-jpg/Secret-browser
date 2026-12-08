@@ -1,0 +1,57 @@
+{
+  "name": "secret-browser",
+  "productName": "Secret Browser",
+  "version": "1.0.0",
+  "author": "Secret Browser",
+  "private": true,
+  "description": "Secret Browser — przeglądarka z hasłem na starcie.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.secretbrowser.app",
+    "productName": "Secret Browser",
+    "copyright": "Copyright © 2026 Secret Browser",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Secret-Browser-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "build/license.txt",
+      "artifactName": "Secret-Browser-Setup-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.2",
+    "electron-builder": "^26.18.0"
+  }
+}

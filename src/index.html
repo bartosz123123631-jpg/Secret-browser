@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob: https: http:; style-src 'self'; font-src 'self' data:; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secret Browser</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <section id="lock" class="lock">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="lock-top">
+        <span class="brand">Secret Browser</span>
+        <div class="lock-top-right">
+          <time id="clock"></time>
+          <div class="window-controls">
+            <button id="lock-min" class="win" type="button" aria-label="Minimalizuj">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+            </button>
+            <button id="lock-close" class="win close" type="button" aria-label="Zamknij">
+              <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="lock-body">
+        <p id="lock-kicker" class="kicker">sesja zamknięta</p>
+        <h1 id="lock-title">Wpisz hasło.</h1>
+        <p id="lock-copy" class="lede">
+          Strony i karty czekają po drugiej stronie. Hasło pada raz, przy starcie.
+        </p>
+        <form id="lock-form" autocomplete="off">
+          <label class="field">
+            <span class="field-label" id="pw1-label">Hasło</span>
+            <input id="pw1" type="password" autocomplete="current-password" spellcheck="false" />
+          </label>
+          <label class="field" id="pw2-wrap" hidden>
+            <span class="field-label">Powtórz</span>
+            <input id="pw2" type="password" autocomplete="new-password" spellcheck="false" />
+          </label>
+          <div class="lock-actions">
+            <button id="lock-submit" class="text-btn" type="submit">Otwórz</button>
+            <button id="pw-toggle" class="ghost" type="button">Pokaż</button>
+          </div>
+          <p id="lock-msg" class="lock-msg" role="status"></p>
+        </form>
+      </div>
+      <footer class="lock-foot">
+        <span id="lock-foot-note">Hasło zostaje na tym komputerze.</span>
+        <div class="lock-foot-right">
+          <span id="lock-wait"></span>
+          <button id="lang-btn" class="lang-btn" type="button">Polish</button>
+        </div>
+      </footer>
+    </section>
+
+    <div id="shell" class="shell" hidden>
+      <header id="chrome" class="chrome">
+        <div id="tabrow" class="tabrow">
+          <div id="tabs" class="tabs"></div>
+          <button id="new-tab" class="icon-btn plus" type="button" aria-label="Nowa karta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="drag"></div>
+          <div id="wordmark" class="wordmark">Secret Browser</div>
+          <div class="window-controls">
+            <button id="min" class="win" type="button" aria-label="Minimalizuj">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+            </button>
+            <button id="max" class="win" type="button" aria-label="Maksymalizuj">
+              <svg id="max-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg>
+            </button>
+            <button id="close" class="win close" type="button" aria-label="Zamknij">
+              <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="nav">
+            <button id="back" class="icon-btn" type="button" aria-label="Wstecz" disabled>
+              <svg viewBox="0 0 24 24"><path d="M14.5 6.5L8.5 12l6 5.5"/></svg>
+            </button>
+            <button id="forward" class="icon-btn" type="button" aria-label="Dalej" disabled>
+              <svg viewBox="0 0 24 24"><path d="M9.5 6.5l6 5.5-6 5.5"/></svg>
+            </button>
+            <button id="reload" class="icon-btn" type="button" aria-label="Odśwież">
+              <svg id="reload-icon" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9"/><path d="M19 5v5h-5"/></svg>
+            </button>
+          </div>
+          <form id="omnibox-form" class="omnibox">
+            <span id="secure" class="secure" aria-hidden="true"></span>
+            <input
+              id="url"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Szukaj albo wpisz adres"
+            />
+          </form>
+          <button id="star" class="icon-btn" type="button" aria-label="Zakładka">
+            <svg id="star-icon" viewBox="0 0 24 24"><path d="M12 4.2l2.1 4.6 5 .6-3.7 3.4.9 5-4.3-2.4L7.7 17.8l.9-5L4.9 9.4l5-.6L12 4.2z"/></svg>
+          </button>
+          <button id="history-btn" class="icon-btn" type="button" aria-label="Historia" title="Historia (Ctrl+H)">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          </button>
+          <button id="palette-btn" class="icon-btn" type="button" aria-label="Polecenia">
+            <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+          </button>
+        </div>
+        <div id="suggest" class="suggest" hidden></div>
+        <form id="findbar" class="findbar" hidden>
+          <input id="find-q" placeholder="Znajdź na stronie" spellcheck="false" />
+          <span id="find-count"></span>
+          <button id="find-prev" type="button" aria-label="Poprzednie">↑</button>
+          <button id="find-next" type="submit" aria-label="Następne">↓</button>
+          <button id="find-close" type="button" aria-label="Zamknij wyszukiwanie">×</button>
+        </form>
+        <div id="progress" class="progress"></div>
+      </header>
+
+      <div id="stage" class="stage">
+        <div id="ntp" class="ntp">
+          <p class="kicker">secret browser</p>
+          <div id="ntp-time" class="ntp-time">–:–</div>
+          <div id="ntp-date" class="ntp-date"></div>
+          <form id="ntp-form" class="ntp-search">
+            <input id="ntp-q" placeholder="Gdzie idziemy?" spellcheck="false" autocomplete="off" />
+          </form>
+          <div id="marks-wrap">
+            <div id="marks-head" class="marks-head">Zakładki</div>
+            <div id="marks" class="marks"></div>
+          </div>
+        </div>
+        <div id="fail" class="fail" hidden>
+          <p class="kicker">nie doszło</p>
+          <h2 id="fail-title">Ta strona nie weszła.</h2>
+          <p id="fail-copy" class="lede"></p>
+          <p id="fail-url" class="fail-url"></p>
+          <button id="fail-retry" class="text-btn" type="button">Spróbuj jeszcze raz</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="palette" class="palette" hidden>
+      <div class="palette-card" role="dialog" aria-label="Polecenia">
+        <input id="palette-input" placeholder="karta, zakładka, adres, zablokuj…" spellcheck="false" />
+        <div id="palette-list" class="palette-list"></div>
+      </div>
+    </div>
+
+    <div id="history-modal" class="palette" hidden>
+      <div class="history-card" role="dialog" aria-label="Historia przeglądania">
+        <div class="history-head">
+          <div>
+            <p id="history-kicker" class="kicker">historia</p>
+            <h2 id="history-title">Historia przeglądania</h2>
+          </div>
+          <div class="history-actions">
+            <button id="history-clear" class="ghost" type="button">Wyczyść historię</button>
+            <button id="history-close" class="icon-btn" type="button" aria-label="Zamknij">
+              <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+            </button>
+          </div>
+        </div>
+        <input id="history-search" class="history-search" placeholder="Szukaj w historii…" spellcheck="false" />
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+
+    <div id="menu" class="menu" hidden></div>
+    <div id="dock" class="dock" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
