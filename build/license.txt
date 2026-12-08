@@ -1,0 +1,28 @@
+REGULAMIN KORZYSTANIA Z PRZEGLĄDARKI SECRET BROWSER
+Copyright (c) 2026 Secret Browser. Wszelkie prawa zastrzeżone.
+
+1. Postanowienia ogólne
+Przeglądarka Secret Browser jest udostępniana użytkownikom do prywatnego i codziennego przeglądania sieci Internet.
+
+2. Prywatność i dane lokalne
+Hasło startowe, zakładki oraz historia przeglądania są przechowywane wyłącznie lokalnie na komputerze użytkownika. Twórca aplikacji nie zbiera, nie przesyła ani nie udostępnia danych użytkownika osobom trzecim.
+
+3. Odpowiedzialność
+Użytkownik korzysta z przeglądarki na własną odpowiedzialność. Oprogramowanie jest dostarczane w stanie "takim, jakim jest" (AS IS), bez jakichkolwiek gwarancji.
+
+4. Prawa autorskie (Copyright)
+Copyright (c) 2026 Secret Browser. Wszystkie znaki, kod oraz elementy interfejsu podlegają ochronie prawnej.
+
+---
+
+SECRET BROWSER TERMS OF USE & LICENSE
+Copyright (c) 2026 Secret Browser. All rights reserved.
+
+1. General
+Secret Browser is provided for personal web browsing.
+
+2. Privacy & Local Data
+Your startup password, bookmarks, and browsing history are stored strictly locally on your computer. No telemetry or personal data is collected or transmitted.
+
+3. Disclaimer
+This software is provided "AS IS", without warranty of any kind.
